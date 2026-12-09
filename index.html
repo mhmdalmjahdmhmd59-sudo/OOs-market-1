@@ -77,6 +77,8 @@ body.lang-zh .iconbtn,body.lang-zh .lang{border-color:#e8c58c}
 @media(max-width:480px){body.lang-en .photo{height:165px}body.lang-zh .photo{height:120px}.market-style-banner{flex-direction:column;align-items:flex-start}}
 </style></head>
 <body>
+ <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+<script>eruda.init();</script>
 <header><div class="wrap head"><div class="brand" id="brandMark"><div class="logo">🛒</div><div class="brandtext"><div>OOs <span>Market</span></div><div class="account-name" id="accountName">زائر · سجل الدخول</div></div></div><div class="head-actions"><select class="lang" id="lang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="id">Bahasa Indonesia</option></select><button class="carttop" onclick="toggleCart()">🛒 سلة المشتريات <span class="cartbadge" id="cartCount">0</span></button></div></div></header>
 
 
