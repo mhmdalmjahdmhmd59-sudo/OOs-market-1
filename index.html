@@ -78,14 +78,37 @@ body.lang-zh .iconbtn,body.lang-zh .lang{border-color:#e8c58c}
 </style></head>
 <body>
  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init();</script>
-<header><div class="wrap head"><div class="brand" id="brandMark"><div class="logo">🛒</div><div class="brandtext"><div>OOs <span>Market</span></div><div class="account-name" id="accountName">زائر · سجل الدخول</div></div></div><div class="head-actions"><select class="lang" id="lang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="id">Bahasa Indonesia</option></select><button class="carttop" onclick="toggleCart()">🛒 سلة المشتريات <span class="cartbadge" id="cartCount">0</span></button></div></div></header>
-
-
-<section class="side-panel" id="sidePanel" aria-label="التسجيل وخدمة العملاء">
- <div class="panelhead"><h2>🛍️ OOs Market</h2><button class="danger" type="button" onclick="toggleSidePanel()">إغلاق ✕</button></div>
- <div class="side-tabs">
-  <button type="button" onclick="sideTab('account',this)">حساب المستخدم</button>
+<div class="admin-shortcut"><b></b></div>
+<script>
+(function(){
+  if(typeof window.userRegister!=='function'){
+    window.userRegister=function(){
+      var name=document.getElementById('accountUserName').value.trim();
+      var email=document.getElementById('accountEmail').value.trim().toLowerCase();
+      var password=document.getElementById('accountPassword').value;
+      if(!name||!email||password.length<6){alert('أدخل الاسم والبريد وكلمة مرور لا تقل عن 6 أحرف.');return;}
+      var accounts=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'[]');
+      if(accounts.some(function(x){return x.email===email;})){alert('هذا البريد مسجل من قبل. اضغط دخول.');return;}
+      accounts.push({name:name,email:email,password:password});
+      localStorage.setItem(ACCOUNT_KEY,JSON.stringify(accounts));
+      localStorage.setItem(CURRENT_KEY,JSON.stringify({name:name,email:email}));
+      updateAccountBadge();renderAccountForm();updateCart();
+      alert('تم إنشاء الحساب بنجاح.');
+    };
+  }
+  if(typeof window.userLogin!=='function'){
+    window.userLogin=function(){
+      var email=document.getElementById('accountEmail').value.trim().toLowerCase();
+      var password=document.getElementById('accountPassword').value;
+      var accounts=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'[]');
+      var u=accounts.find(function(x){return x.email===email&&x.password===password;});
+      if(!u){alert('البريد أو كلمة المرور غير صحيحة.');return;}
+      localStorage.setItem(CURRENT_KEY,JSON.stringify({name:u.name,email:u.email}));
+      updateAccountBadge();renderAccountForm();updateCart();
+    };
+  }
+})();
+</script>
   <button class="active" type="button" onclick="sideTab('driver',this)">تسجيل عامل توصيل</button>
   <button type="button" onclick="sideTab('chat',this)">محادثة خدمة العملاء</button>
   <button type="button" onclick="sideTab('bot',this)">🤖 المساعد الذكي</button>
