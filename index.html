@@ -571,4 +571,9 @@ function loadSavedAddress(){
 const _oosCheckout=checkout;
 checkout=function(){
  const detail=addressFields(),legacy=document.getElementById('address');if(detail&&legacy)leg
- 
+ if(!legacy?.value.trim())return alert('أدخل تفاصيل عنوان التوصيل.');_oosCheckout();
+};
+document.getElementById('phone')?.addEventListener('change',refreshSavedAddressOptions);refreshSavedAddressOptions();
+ </script>
+</body>
+</html> 
